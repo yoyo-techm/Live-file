@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room - FileShare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Username Modal (shown if no username) -->
+  <div class="modal-overlay" id="usernameModal" style="display:none;">
+    <div class="modal">
+      <h2>👋 Welcome!</h2>
+      <p>Enter your name to join this room.</p>
+      <form id="usernameForm">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" id="modalUsername" 
+                 placeholder="Enter your name" required maxlength="30" autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary">Join Room</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Room Container -->
+  <div class="room-container">
+    <!-- Room Header -->
+    <header class="room-header">
+      <div class="room-header-left">
+        <a href="/" class="back-btn" title="Back to Home">←</a>
+        <div class="room-info">
+          <h2 id="roomTitle">Loading...</h2>
+          <div class="room-meta">
+            <span class="room-id-badge" id="roomIdBadge" title="Click to copy">
+              <span id="roomIdText">---</span>
+              📋
+            </span>
+            <span id="roomCreator"></span>
+          </div>
+        </div>
+      </div>
+      <div class="room-header-right">
+        <div class="user-count">
+          <span class="dot"></span>
+          <span id="userCount">0</span> online
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar">☰</button>
+      </div>
+    </header>
+
+    <!-- Room Body -->
+    <div class="room-body">
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Upload Section -->
+        <div class="upload-section">
+          <div class="upload-zone" id="uploadZone">
+            <span class="upload-icon">📤</span>
+            <div class="upload-text">Drop files here or click to browse</div>
+            <div class="upload-hint">Any file type • Max 100MB per file</div>
+            <input type="file" id="fileInput" multiple>
+          </div>
+
+          <div class="upload-progress" id="uploadProgress">
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text">
+              <span id="progressFileName">Uploading...</span>
+              <span id="progressPercent">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Files Section -->
+        <div class="files-section">
+          <div class="files-header">
+            <h3>
+              📂 Shared Files 
+              <span class="file-count-badge" id="fileCount">0</span>
+            </h3>
+          </div>
+
+          <div id="filesContainer">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-state-icon">📭</div>
+              <h3>No files shared yet</h3>
+              <p>Upload a file to get started!</p>
+            </div>
+            <div class="files-grid" id="filesGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-tabs">
+            <button class="sidebar-tab active" data-tab="users" id="tabUsers">
+              👥 Users
+            </button>
+            <button class="sidebar-tab" data-tab="chat" id="tabChat">
+              💬 Chat
+            </button>
+          </div>
+        </div>
+        <div class="sidebar-content">
+          <!-- Users Panel -->
+          <div class="users-container active" id="usersPanel">
+            <div class="users-list" id="usersList"></div>
+          </div>
+          <!-- Chat Panel -->
+          <div class="chat-container" id="chatPanel">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+              <div class="chat-input-wrapper">
+                <input type="text" class="chat-input" id="chatInput" 
+                       placeholder="Type a message..." maxlength="500">
+                <button class="chat-send-btn" id="chatSendBtn" title="Send">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+</html>

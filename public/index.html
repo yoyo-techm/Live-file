@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileShare Rooms - Share Files Instantly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Landing Page -->
+  <div class="landing-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="logo">
+        <div class="logo-icon">📁</div>
+        <span class="logo-text">FileShare</span>
+      </div>
+      <h1 class="hero-title">
+        Share Files <span>Instantly</span> With Anyone
+      </h1>
+      <p class="hero-subtitle">
+        Create a room, share the code, and start exchanging files in real-time. No sign-up required.
+      </p>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="cards-container">
+      <!-- Create Room Card -->
+      <div class="action-card create">
+        <div class="card-icon">✨</div>
+        <h2 class="card-title">Create a Room</h2>
+        <p class="card-desc">Start a new file sharing room and invite others using the room code.</p>
+        
+        <form id="createForm">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="createUsername" 
+                   placeholder="Enter your name" required maxlength="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Room Name</label>
+            <input type="text" class="form-input" id="roomName" 
+                   placeholder="e.g., Project Files, Team Docs" required maxlength="50">
+          </div>
+          <button type="submit" class="btn btn-primary" id="createBtn">
+            ✨ Create Room
+          </button>
+        </form>
+      </div>
+
+      <!-- Join Room Card -->
+      <div class="action-card join">
+        <div class="card-icon">🔗</div>
+        <h2 class="card-title">Join a Room</h2>
+        <p class="card-desc">Enter the room code shared with you to join an existing file sharing room.</p>
+        
+        <form id="joinForm">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="joinUsername" 
+                   placeholder="Enter your name" required maxlength="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Room Code</label>
+            <input type="text" class="form-input" id="roomCode" 
+                   placeholder="e.g., A1B2C3D4" required maxlength="8"
+                   style="text-transform: uppercase; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px;">
+          </div>
+          <button type="submit" class="btn btn-success" id="joinBtn">
+            🔗 Join Room
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h4>Real-Time</h4>
+        <p>Files appear instantly for all room members</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📎</div>
+        <h4>Any File Type</h4>
+        <p>Share documents, images, videos, and more</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h4>Private Rooms</h4>
+        <p>Only people with the code can access</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💬</div>
+        <h4>Built-in Chat</h4>
+        <p>Communicate with room members</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
